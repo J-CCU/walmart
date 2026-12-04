@@ -1,0 +1,58 @@
+WALMART LABEL PRINTER (Windows)
+Prints each Walmart order as two 4x6 labels: the shipping label, then its packing slip.
+
+MAKE THE .EXE (once, on any Windows PC with Python - it can be the label PC)
+1. Double-click "Build Windows EXE.bat".
+2. Wait 2-4 minutes. "Walmart Label Printer.exe" appears in this folder.
+   The label PC does NOT need Python.
+
+SET UP (once, on the PC connected to the label printer)
+1. Double-click "Walmart Label Printer.exe".
+   If Windows says "Windows protected your PC": More info > Run anyway (only the first time).
+   It installs itself, so you can delete the .exe from Downloads afterwards.
+2. Pick your 4x6 label printer from the list and click "Use this printer".
+3. Say Yes to "Print a test label". The box on it should sit just inside the label's edges.
+   (If it's too small or cut off: set the label size to 4 x 6 in in the printer's own
+   Printing Preferences, then right-click the tray icon > Print a test label.)
+4. In Seller Center: Settings > Ship with Walmart > Default print settings,
+   set Print output type to LABEL_WITH_PACKING_SLIP and click Save.
+
+EVERY DAY
+Select the orders in Seller Center and print the labels.
+When the label PDF lands in Downloads, the labels print by themselves, in this order:
+order 1 label, order 1 packing slip, order 2 label, order 2 packing slip, ...
+A notification shows what was printed.
+(If Walmart opens the PDF in a browser tab instead of downloading it, click the download button
+in the PDF viewer and save it to Downloads.)
+
+THE TRAY ICON (near the clock; click ^ if you don't see it)
+Right-click it for:
+- Pause auto-print / Resume auto-print   (the icon turns gray with a red pause sign while paused)
+- Print a Walmart PDF now...             (reprint, or print one by hand)
+- Choose label printer...  /  Print a test label
+- Open the last printed labels           (the last 30 print jobs, as PDFs)
+- Start with Windows                     (on by default; untick to stop it starting at sign-in)
+- Quit (turn off auto-print)             (to turn it back on: Start menu > search "Walmart")
+- Uninstall...                           (removes it completely)
+
+WHAT PRINTS AUTOMATICALLY (and what doesn't)
+- Prints: Walmart PDFs where every page has a Walmart packing slip
+  (label-with-packing-slip prints, and packing-slip-only prints).
+- Never prints: any other PDF, including Walmart receipts or statements and other carriers' labels.
+- Labels-only PDFs (Print output type = LABEL) are not auto-printed; a notification tells you.
+  They are already 4x6, so you can print them normally.
+- If a Walmart page looks different from what's expected (label covering the slip, a mirrored
+  or oddly sized label, several labels with one slip, a slip without its label ...), NOTHING
+  from that PDF prints and a warning window says why. Print that one by hand.
+- PDFs that were already in Downloads before setup are never printed.
+- The exact same file arriving twice prints once. To print again: tray icon > Print a Walmart PDF now.
+- If auto-print was paused, or the printer refused the job, downloading the same PDF again prints it.
+- Only new downloads print: an old PDF that is edited, re-saved or put back into Downloads is left alone.
+- If auto-print wasn't running for a moment (for example right after the PC restarts), labels
+  saved in that gap still print when it starts, as long as they're under 30 minutes old.
+
+UPDATING
+Build the new .exe and double-click it on the label PC. It replaces the old one and keeps the printer choice.
+
+Every print is logged: tray icon > Open the log
+(%LOCALAPPDATA%\Walmart Label Printer\Walmart Label Printer.log)

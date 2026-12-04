@@ -1,0 +1,55 @@
+name: Build Windows EXE (Walmart Label Printer)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip pyinstaller pymupdf==1.28.2 pikepdf==10.18.3 pillow==13.0.0 pywin32==312 pystray==0.19.5
+
+      - name: Self-test the Python source
+        env:
+          WLP_HOME: ${{ runner.temp }}\wlp-src
+        run: python "Walmart Label Printer.py" --self-test "${{ runner.temp }}\selftest-src"
+
+      - name: Build the .exe
+        run: >
+          python -m PyInstaller --onefile --windowed --noconfirm --clean
+          --name "Walmart Label Printer" --icon icon.ico
+          --hidden-import pystray._win32 --hidden-import win32timezone
+          --collect-all pymupdf --collect-all pikepdf
+          --distpath dist --workpath build --specpath build
+          "Walmart Label Printer.py"
+
+      - name: Self-test the built .exe
+        shell: pwsh
+        env:
+          WLP_HOME: ${{ runner.temp }}\wlp-exe
+        run: |
+          $out = "${{ runner.temp }}\selftest-exe"
+          $p = Start-Process -FilePath "dist\Walmart Label Printer.exe" -ArgumentList "--self-test", "`"$out`"" -Wait -PassThru
+          Get-Content "$out\selftest.txt"
+          Copy-Item "$out\selftest.txt" "dist\self-test results.txt"
+          if ($p.ExitCode -ne 0) { throw "Self-test of the .exe failed (exit $($p.ExitCode))" }
+
+      - name: Collect files
+        shell: pwsh
+        run: Copy-Item "HOW TO USE.txt" dist\
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Walmart Label Printer (Windows)
+          path: dist\
+          retention-days: 90

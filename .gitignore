@@ -1,0 +1,8 @@
+tests/out*
+__pycache__/
+*.pyc
+build/
+dist/
+*.exe
+*.pdf
+
