@@ -10,9 +10,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
 
@@ -27,7 +27,7 @@ jobs:
       - name: Build the .exe
         run: >
           python -m PyInstaller --onefile --windowed --noconfirm --clean
-          --name "Walmart Label Printer" --icon icon.ico
+          --name "Walmart Label Printer" --icon "${{ github.workspace }}\icon.ico"
           --hidden-import pystray._win32 --hidden-import win32timezone
           --collect-all pymupdf --collect-all pikepdf
           --distpath dist --workpath build --specpath build
@@ -48,7 +48,7 @@ jobs:
         shell: pwsh
         run: Copy-Item "HOW TO USE.txt" dist\
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: Walmart Label Printer (Windows)
           path: dist\
